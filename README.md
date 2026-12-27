@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkillSwap
 
-## Getting Started
+SkillSwap is a responsive student skill-sharing website. It includes dedicated pages for exploring and filtering eight skills, learning how swaps work, reading about the project, and creating a sample profile.
 
-First, run the development server:
+## Pages
+
+- `/` — Home
+- `/skills/` — Searchable, filterable skill library
+- `/skills/[slug]/` — Skill details and a link to the join form
+- `/how-it-works/` — A practical guide to planning a skill exchange
+- `/about/` — SkillSwap's purpose and principles
+- `/join/` — Skill profile form
+
+## Run locally
+
+From this directory:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for HostPeppy or another static host
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project uses Next.js static export. Build the site with:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+The deployable website is generated in `out/`. Upload the **contents** of that folder to the document root for your HostPeppy domain (commonly `public_html`) using the hosting File Manager or FTP. Pages are exported as directories with `index.html` files, so their trailing-slash URLs work on standard static hosting. No Node.js server is required to serve the exported pages.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The join form currently validates the required fields in the browser and displays a confirmation. It does not store or send personal information; persistent submissions require a separately deployed API and database.
